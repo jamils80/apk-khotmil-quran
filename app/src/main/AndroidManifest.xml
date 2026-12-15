@@ -9,7 +9,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="Khotmil Qur'an"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:theme="@android:style/Theme.NoTitleBar"
         android:usesCleartextTraffic="true">
 
         <activity
