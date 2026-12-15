@@ -19,6 +19,22 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Pindahkan Ikon ke Folder Android yang Benar
+        run: |
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+          if [ -f "res/mipmap-xxxhdpi/ic_launcher.jpeg" ]; then
+            cp res/mipmap-xxxhdpi/ic_launcher.jpeg app/src/main/res/mipmap-xxxhdpi/ic_launcher.jpg
+          elif [ -f "res/mipmap-xxxhdpi/ic_launcher.jpg" ]; then
+            cp res/mipmap-xxxhdpi/ic_launcher.jpg app/src/main/res/mipmap-xxxhdpi/ic_launcher.jpg
+          elif [ -f "ic_launcher.jpeg" ]; then
+            cp ic_launcher.jpeg app/src/main/res/mipmap-xxxhdpi/ic_launcher.jpg
+          elif [ -f "ic_launcher.jpg" ]; then
+            cp ic_launcher.jpg app/src/main/res/mipmap-xxxhdpi/ic_launcher.jpg
+          else
+            echo "File ikon tidak ditemukan!"
+            exit 1
+          fi
+
       - name: Terima Lisensi & Pasang Komponen Android SDK
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
